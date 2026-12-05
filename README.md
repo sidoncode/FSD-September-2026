@@ -31,7 +31,7 @@ https://t.me/+LB7NlkSF_NA1Mzdl - PRO
  2026-11-22 | Control Flow | [Content](./1st-novem/) | [Whiteboard](https://miro.com/app/board/uXjVELQzWzY=/?share_link_id=741915321788) |
  2026-11-28 | Scope & Closure | [Content](./1st-novem/) | [Whiteboard](https://miro.com/app/board/uXjVEIkzvss=/?share_link_id=313453237903) |
  2026-11-29 | Exam Revision | [Content](./1st-novem/) | [Whiteboard](https://miro.com/app/board/uXjVEIwaJ34=/?share_link_id=536411082401) |
-
+ 2026-12-05 | Arrays Basics & Array Methods | [Content](./1st-novem/) | [Whiteboard](https://miro.com/app/board/uXjVEGXMFzs=/?share_link_id=345572153896) |
 
 
 

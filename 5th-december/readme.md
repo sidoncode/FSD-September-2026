@@ -1,9 +1,7 @@
 # JavaScript Array Assignments
 
-```
-![JavaScript array assignments](https://github.com/user-attachments/assets/a3ce2a4f-3168-42b1-b12d-3c0520191983)
 
-```
+![JavaScript array assignments](https://github.com/user-attachments/assets/a3ce2a4f-3168-42b1-b12d-3c0520191983)
 
 Practice tasks covering array creation, access and common array methods.
 

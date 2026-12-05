@@ -3,6 +3,14 @@
 Full Stack Development (FSD) batch, September 2026.
 This repository holds the class notes, code, and whiteboard snapshots for every session.
 
+<br>
+
+class group link :
+https://t.me/+qEdsw_IrCJ5kZWI9 PRE 
+https://t.me/+LB7NlkSF_NA1Mzdl - PRO
+
+<br>
+
 ## Class Index
 
 | Class Date | Topic | Content | Whiteboard |

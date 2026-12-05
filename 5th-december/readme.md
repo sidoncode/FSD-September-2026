@@ -1,5 +1,11 @@
 # JavaScript Array Assignments
 
+```
+<img width="1145" height="872" alt="image" src="https://github.com/user-attachments/assets/a3ce2a4f-3168-42b1-b12d-3c0520191983" />
+
+
+```
+
 Practice tasks covering array creation, access and common array methods.
 
 ## Basics

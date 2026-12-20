@@ -1,148 +1,157 @@
-# Assignment: Employee Management Mini System (TypeScript)
+# Assignment 2: Library Management System (TypeScript)
 
-**Date:** 20th December 2026
-**Topics covered:** Union Types, Literal Types, Generics (functions and interfaces), `Partial`, `Pick`, `Omit`, `Record`
-
----
-
-## Objective
-
-Build a small employee management module in a single file, `assignment.ts`. It should use every concept taught in class. Each task below maps to one or more topics.
+**Time allowed:** 1 hour
+**Level:** Intermediate, with minimal guidance
+**Topics tested:** Union types, literal types, generic functions, generic interfaces, `Partial`, `Pick`, `Omit`, `Record`
 
 ---
 
-## Setup
+## Scenario
 
-```bash
-npm install -g typescript
-tsc --init
-tsc assignment.ts
-node assignment.js
-```
+A small college library wants a simple, type-safe system to manage its books, members and borrowing activity. You are the developer. Build it in **one file**, `library.ts`.
+
+You get the requirements only. Decide the design yourself.
 
 ---
 
-## Base Interface (use for all tasks)
+## Rules
 
-```ts
-interface Employee {
-    id: number;
-    name: string;
-    email: string;
-    salary: number;
-    department: string;
-}
-```
-
----
-
-## Task 1: Union Types
-
-1. Create a variable `employeeId` of type `number | string`. Assign it `101`, then `"EMP-202A"`, and log it each time.
-2. Write a function `displayID(id: number | string): void` that prints `ID: <id>`.
-3. Call `displayID` with one number and one string.
-
-**Expected output**
-
-```
-ID: 101
-ID: EMP-202A
-```
+- Write everything in a single file: `library.ts`.
+- Do **not** use `any`.
+- Use each of these at least once, in a place where it makes sense:
+  - union type
+  - literal type
+  - generic function
+  - generic interface
+  - `Partial`
+  - `Pick`
+  - `Omit`
+  - `Record`
+- Code must compile with no errors using `tsc library.ts`.
+- Mark each part with a comment such as `// Part 1`.
 
 ---
 
-## Task 2: Literal Types
+## Data You Must Model
 
-1. Create a type `TaskStatus` that allows only `"success" | "error" | "pending"`.
-2. Declare `let status: TaskStatus` and assign all three valid values one by one.
-3. Try assigning `"completed"`. Note the compile error in a comment.
-4. Write a function `updateStatus(empId: number, status: TaskStatus): string` that returns a message such as `Employee 101 task is pending`.
+**Book**
+- id (number)
+- title
+- author
+- price
+- category (only: Fiction, Science, History, Technology)
+- availability status (only: available, borrowed, reserved)
 
----
+**Member**
+- id (a member can be identified by a number *or* a text code like `"M-204"`)
+- name
+- email
+- phone
+- membership type (only: student, faculty, guest)
 
-## Task 3: Generic Functions
-
-1. Write one generic function `getValue<T>(value: T): T` that returns the value it receives.
-2. Call it with a `number`, a `string`, and an `Employee` object.
-3. Add a comment explaining what `T` is (the type parameter).
-4. Compare it with separate `getNumber` and `getString` functions and explain in a comment why the generic version is better.
-
----
-
-## Task 4: Generic Interface
-
-1. Create `interface Box<T> { value: T; }`.
-2. Create `Box<number>` (an employee ID), `Box<string>` (an employee name) and `Box<Employee>` (a full employee).
-3. Extend it with a second interface, `ApiResponse<T> { status: TaskStatus; data: T; }`, so that it reuses your literal type from Task 2.
-4. Create one `ApiResponse<Employee>` and one `ApiResponse<string>` example.
+**Loan**
+- which book, which member, borrow date, return date (optional)
 
 ---
 
-## Task 5: Utility Type `Partial<T>`
+## Part 1: Modelling (about 10 min)
 
-1. Create `type PartialEmployee = Partial<Employee>`.
-2. Write a function `updateEmployee(emp: Employee, changes: PartialEmployee): Employee` that returns a new employee with the changes applied (use the spread operator).
-3. Test it by updating only the `salary`, then only the `email` and `department`.
+Create the types and interfaces for Book, Member and Loan, using the constraints above.
 
----
-
-## Task 6: Utility Types `Pick<T, K>` and `Omit<T, K>`
-
-1. Create `type EmployeeBasicInfo = Pick<Employee, "id" | "name" | "email">`.
-2. Create `type EmployeePublicInfo = Omit<Employee, "salary">`.
-3. Write `getBasicInfo(emp: Employee): EmployeeBasicInfo`.
-4. Write `getPublicInfo(emp: Employee): EmployeePublicInfo`.
-5. Log both results for the same employee and confirm that `salary` is absent from the public info.
+Then create:
+- a type that holds only the **public** details of a member (name and membership type) without writing the fields again
+- a type for a member **without** their phone and email
+- a type for a book where every field is **optional**, for use when editing
 
 ---
 
-## Task 7: Utility Type `Record<K, V>`
+## Part 2: Reusable Containers (about 10 min)
 
-1. Create `type SalaryRecord = Record<string, number>` and store at least 3 employee names with salaries.
-2. Create `type DepartmentHeadCount = Record<string, number>` (department name → number of employees).
-3. Create `type StatusReport = Record<number, TaskStatus>` (employee id → task status).
-4. Print one value from each record using bracket notation.
+The library's API always returns data in the same wrapper: a status (`"ok"` or `"error"`), a message, and the actual data, which can be any type.
 
----
+Create one reusable wrapper type and use it with at least three different kinds of data:
+- a single book
+- a list of members
+- a plain text message
 
-## Task 8: Combined Challenge
-
-Bring everything together:
-
-1. Create an array of at least 4 `Employee` objects.
-2. Write a generic function `findById<T extends { id: number }>(items: T[], id: number): T | undefined`.
-3. Write a function `getEmployeeSummary(id: number | string): ApiResponse<EmployeePublicInfo | string>` that:
-   - accepts a union type for the id (convert it if it is a string),
-   - returns `status: "success"` with the public info (no salary) when the employee is found,
-   - returns `status: "error"` with an error message string when it is not found.
-4. Build a `Record<string, number>` of total salary per department from the array.
-5. Log the results for a valid id, an invalid id, and the salary-by-department record.
+Also create one generic function that works on **any** list and returns its first item, or nothing if the list is empty. Test it with books, members and numbers.
 
 ---
 
-## Submission Checklist
+## Part 3: Core Features (about 25 min)
 
-- [ ] Single file `assignment.ts` with the tasks clearly separated by comments (`// Task 1`, `// Task 2`, ...)
-- [ ] Code compiles with no errors (except the one intentional literal-type error, which must be commented out)
-- [ ] All eight topics are used at least once: union, literal, generic function, generic interface, `Partial`, `Pick`, `Omit`, `Record`
-- [ ] Output shown by running `node assignment.js`
-- [ ] Pushed to your GitHub repo under `20th-december/assignment.ts`
+Implement the following functions.
+
+1. **addBook**: adds a book to the catalogue.
+2. **updateBook**: changes only the fields you pass in and leaves the others alone.
+3. **findById**: one generic function that finds an item by `id` in a list of books, members or loans. It must work for all three without being rewritten.
+4. **borrowBook**: takes a member (by number or text code) and a book id. It must refuse if the book is not available. Return your wrapper type with a clear message.
+5. **returnBook**: marks the book available again and records the return date.
+6. **getMemberCard**: returns only the public member details, never the phone or email.
+
+Handle the "member not found" and "book not found" cases without crashing.
 
 ---
 
-## Evaluation
+## Part 4: Reports (about 10 min)
 
-| Criteria | Marks |
+Build these using key-value record types:
+
+1. Number of books in each category.
+2. Total value (sum of prices) of books in each category.
+3. Number of times each member has borrowed a book (keyed by member).
+4. A summary of how many books are in each availability status.
+
+Print each report in a readable format.
+
+---
+
+## Part 5: Test It (about 5 min)
+
+At the bottom of the file, write test calls that show:
+
+- at least 5 books and 3 members (use both a number id and a text id)
+- a successful borrow
+- a failed borrow (book already borrowed)
+- a failed borrow (unknown member)
+- a return
+- a partial update of a book
+- all four reports
+
+---
+
+## Hints (only if you are stuck)
+
+- A generic function can limit what `T` is allowed to be.
+- Think about which of the utility types *removes*, which *selects*, and which makes things *optional*.
+- A function can accept a union type, then check which one it received before using it.
+- If your code gets repetitive, a generic is probably the answer.
+
+---
+
+## What to Submit
+
+- `library.ts`
+- A screenshot or copy of the output from `node library.js`
+- Push to your repo under `20th-december/`
+
+---
+
+## Marking Scheme (100 marks)
+
+| Area | Marks |
 |---|---|
-| Union and literal types (Tasks 1-2) | 20 |
-| Generic functions and interfaces (Tasks 3-4) | 25 |
-| Utility types: `Partial`, `Pick`, `Omit`, `Record` (Tasks 5-7) | 30 |
-| Combined challenge (Task 8) | 20 |
-| Code cleanliness and comments | 5 |
-| **Total** | **100** |
+| Correct models with literal and union types (Part 1) | 15 |
+| Reusable generic wrapper and generic function (Part 2) | 15 |
+| All core features work, including error cases (Part 3) | 30 |
+| Reports built correctly with record types (Part 4) | 15 |
+| Test coverage and clear output (Part 5) | 10 |
+| Each required type used meaningfully | 10 |
+| Clean code, naming and comments | 5 |
 
 ---
 
-## Bonus (optional, +10)
+## Bonus (+10, optional)
 
-Add a `ReadonlyEmployee = Readonly<Employee>` type and show that reassigning one of its properties gives a compile error.
+- Add a late fee calculation: 10 rupees per day after 14 days, with the fee stored on the loan.
+- Make `Loan` immutable once a book is returned (research `Readonly`).

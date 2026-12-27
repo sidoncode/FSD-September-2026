@@ -38,7 +38,7 @@ https://t.me/+LB7NlkSF_NA1Mzdl - PRO
  2026-12-19 | Object Types & Interfaces | [Content](./1st-novem/) | [Whiteboard](https://miro.com/app/board/uXjVEBTG5KE=/?share_link_id=827389575593) |
  2026-12-20 | Unions, Narrowing, Generics & Utility Types | [Content](./1st-novem/) | [Whiteboard](https://miro.com/app/board/uXjVEBfyqsk=/?share_link_id=616336074878) |
  2026-12-26 | Classes, OOP & this Keyword | [Content](./1st-novem/) | [Whiteboard](https://miro.com/app/board/uXjVE_007JU=/?share_link_id=42078483817) |
-
+ 2026-12-27 | Async JavaScript & APIs	Promises | [Content](./1st-novem/) | [Whiteboard](https://miro.com/app/board/uXjVE_9VmAo=/?share_link_id=162702106171) |
 
 
 > Add a new row at the bottom of the table after every class. Whiteboards are stored in a folder named after the class date (for example `03oct/03oct.pdf`).
